@@ -1,0 +1,57 @@
+:root { --hp: #c5303c; --hp-top: #e2525c; --rage: #f01420; --rage-top: #ff5a5a; --trail: #f6dfa8; }
+* { box-sizing: border-box; margin: 0; }
+html { height: 100%; }
+html, body { background: transparent; overflow: hidden; user-select: none; cursor: default; }
+body { width: 560px; padding: 4px; font: 600 14px/1 "Segoe UI", sans-serif; color: #fff; }
+.boss { position: relative; min-height: 74px; margin-bottom: 4px; padding: 7px 10px; background: rgba(14, 16, 20, .78); border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+/* Enraged: the whole box fades between dark and red. Only the opacity of one layer behind the text is animated. */
+.boss > * { position: relative; }
+.boss.rage::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 5px; background: rgba(205, 0, 14, .8); box-shadow: inset 0 0 0 3px #ff3b44, inset 0 0 18px #ff2a35; animation: pulse .55s ease-in-out infinite alternate; }
+@keyframes pulse { from { opacity: .2; } to { opacity: 1; } }
+.top, .low { display: flex; align-items: center; justify-content: space-between; height: 18px; gap: 10px; white-space: nowrap; }
+.name { flex: 1; overflow: hidden; text-overflow: ellipsis; font-size: 15px; line-height: 18px; }
+.target { color: #c9ced8; font-size: 13px; }
+.target.me { color: #14161a; background: #ffd34d; border-radius: 3px; padding: 2px 6px; }
+.enrage { color: #fff; background: #d00814; border-radius: 3px; padding: 1px 8px; font-size: 15px; font-weight: 700; line-height: 17px; box-shadow: 0 0 0 1px #ff8d92; }
+.bar { position: relative; height: 22px; margin: 3px 0 2px; background: #2a2d34; border-radius: 3px; overflow: hidden; }
+.fill, .trail { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform-origin: 0 0; }
+.trail { background: var(--trail); }
+.fill { background: linear-gradient(var(--hp-top), var(--hp) 55%); }
+.rage .fill { background: linear-gradient(var(--rage-top), var(--rage) 55%); }
+.pct { position: absolute; top: 0; left: 0; width: 100%; text-align: center; font-size: 16px; line-height: 21px; text-shadow: 0 0 3px #000, 0 1px 2px #000; }
+/* Damage is kept from the boss: the bar turns into a sign. White: none gets through, blue: a shield, violet: less. */
+.guarded .bar { height: 25px; margin: 1px 0 1px; overflow: visible; }      /* takes the room of the margins: nothing below it moves */
+.guard { position: absolute; top: 0; left: 0; width: 100%; height: 25px; border-radius: 3px; text-align: center; font-size: 18px; font-weight: 800; line-height: 24px; letter-spacing: 1px; white-space: pre; }
+.guarded .pct { width: auto; left: 8px; line-height: 24px; font-size: 14px; }
+.inv .guard { color: #14161a; background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .95) 0 12px, rgba(206, 212, 222, .95) 12px 24px); box-shadow: inset 0 0 0 2px #fff, 0 0 6px #fff; }
+.inv .pct { color: #14161a; text-shadow: none; }
+.shield .guard { background: #0a2444; box-shadow: inset 0 0 0 2px #7cc4ff, 0 0 6px #3aa0ff; }
+.less .guard { background: repeating-linear-gradient(-45deg, rgba(126, 44, 196, .8) 0 12px, rgba(98, 28, 160, .8) 12px 24px); box-shadow: inset 0 0 0 2px #d59bff; }
+/* a shield whose size is known: the light part is what is left of it */
+.gfill { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 3px; transform-origin: 0 0; background: linear-gradient(#3b9bff, #0f63d0 60%); }
+.gfill:not([hidden]) { box-shadow: inset 0 0 0 2px #7cc4ff; }
+.guard .gtext { position: relative; }
+.shield .gfill:not([hidden]) + .gtext { text-shadow: 0 0 4px #000, 0 0 2px #000, 0 1px 2px #000; }
+.shield .guard, .less .guard { text-shadow: 0 0 3px #000, 0 1px 2px #000; }
+.low { height: 15px; font-size: 13px; color: #dfe3ea; }
+.boss, .low, .pct, .enrage, .effect { font-variant-numeric: tabular-nums; }
+.dead { opacity: .6; }
+.edit .boss { box-shadow: inset 0 0 0 2px #6cb8ff; cursor: move; }
+[hidden] { display: none; }
+.effects { display: flex; align-items: center; gap: 4px; height: 36px; margin-top: 4px; }
+.effects.tall { height: 52px; }
+.effects[hidden] { display: none; }
+.effect { position: relative; flex: none; width: 32px; height: 32px; border: 2px solid #d8434e; border-radius: 4px; background: #2a2d34; overflow: hidden; }
+.effect.buff { border-color: #4f9fe8; }
+.effect.own { border-color: #4dff88; box-shadow: 0 0 0 1px #4dff88, 0 0 7px #4dff88; }
+.effect.soon { border-color: #ffd34d; }
+.effect img { width: 28px; height: 28px; }
+.effect b { position: absolute; top: 3px; left: 0; width: 100%; text-align: center; font-size: 11px; }
+.effect i, .effect span { position: absolute; font-style: normal; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 1px 2px #000; }
+.effect i { top: 0; right: 1px; font-size: 12px; color: #ffe08a; }
+.effect span { bottom: 0; left: 0; width: 100%; text-align: center; font-size: 13px; }
+/* Missing: bigger, grey, in a border no other state has. The ones the player's own class has to put up are the biggest and pulse. */
+.effect.missing { width: 40px; height: 40px; border: 3px solid #ff4df0; background: #14161a; }
+.effect.missing.mine { width: 48px; height: 48px; border-width: 4px; box-shadow: 0 0 9px 1px #ff4df0; }
+.effect.missing img { width: 100%; height: 100%; filter: grayscale(1) brightness(.85); }
+.effect.missing.mine::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(255, 77, 240, .2); box-shadow: inset 0 0 0 3px #fff; animation: pulse .45s ease-in-out infinite alternate; }
