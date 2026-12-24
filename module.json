@@ -2,8 +2,11 @@
     "name": "better-boss-bar",
     "author": "Mark",
     "description": "Replaces the game's boss bar with one drawn the moment the server reports new HP. Shows when the boss is invulnerable, shielded or takes less damage, its debuffs, missing Endurance debuffs and the enrage time.",
-    "version": "0.7.0",
-    "disableAutoUpdate": true,
+    "version": "0.7.1",
+    "supportUrl": "https://github.com/markdrx/better-boss-bar/issues",
+    "servers": [
+        "https://raw.githubusercontent.com/markdrx/better-boss-bar/main/"
+    ],
     "options": {
         "cliName": "Better Boss Bar",
         "guiName": "Better Boss Bar",

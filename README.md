@@ -1,4 +1,4 @@
-# Better Boss Bar 0.7.0
+# Better Boss Bar 0.7.1
 
 Replaces the game's boss bar with a faster and clearer one, for TERA Toolbox.
 
@@ -15,7 +15,11 @@ You need TERA Toolbox for **patch 115**, on Windows.
 4. Type `bbb test` in the Toolbox chat channel (`/8`). A made-up fight shows the bar for 20 seconds.
 5. To move it, type `bbb move`, drag the bar with the mouse, then type `bbb move` again to lock it.
 
-**Updating:** replace the old folder with the new one. To keep your settings, copy `module_settings.json` over from the old folder.
+**Updating:** Toolbox installs new versions by itself when it starts, and your settings stay. To stop that, set `disableAutoUpdate` to `true` in
+`module.config.json` in the mod's folder. If the file is not there, create it with `{ "disableAutoUpdate": true }`.
+
+Versions before 0.7.1 do not update themselves: replace the old folder with the new one once. To keep your settings, copy
+`module_settings.json` over from the old folder.
 
 ## What it shows
 
@@ -90,3 +94,4 @@ Type these in the Toolbox chat channel (`/8`), or in any other chat with a `!` i
 ## Privacy
 
 The mod collects nothing and sends nothing anywhere. It writes only its settings file and the copy of the UI file mentioned above.
+To look for updates, Toolbox downloads the file list of this mod from GitHub when it starts.
