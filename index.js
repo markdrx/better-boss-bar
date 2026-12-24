@@ -9,6 +9,7 @@ const ingameBar = require('./lib/ingame-bar');
 const { Tracker } = require('./lib/tracker');
 const { DEFAULTS } = require('./settings-migrator');
 const ABNORMALS = require('./data/abnormalities.json');
+const TOOLTIPS = require('./data/tooltips.json');
 const GUARDS = require('./data/guards.json');
 
 const hidden = new Set(ABNORMALS.hidden);
@@ -18,6 +19,12 @@ function info(id) {
     const a = ABNORMALS.shown[id];
     return a ? { icon: a[0], buff: !!a[1], name: a[2] || '', mark: a[3] === undefined ? null : a[3] } : { icon: null, buff: false, name: '?' };
 }
+
+/** What the window shows for one with the mouse over it: [name, text]. */
+const tip = id => TOOLTIPS[id] || ['Unknown effect ' + id];
+
+// Darkan before the real one takes his place: a boss of his own (template 1001, the real one is 1000) with the same name in the game.
+const NAMES = { '716:1001': 'Baby Darkan', '916:1001': 'Baby Darkan', '917:1001': 'Baby Darkan' };     // normal, hard, extreme
 
 const REFRESH = 250;        // the hiding of finished fights; HP does not wait for this
 const FOCUS_EVERY = 400;
@@ -79,6 +86,7 @@ function BetterBossBar(mod) {
         const visible = rows.length > 0 && (edit || focused || !settings.hideUnfocused);
         if (!overlay && !visible) return;
         if (!open()) return;
+        for (const r of rows) r.effects = r.effects.map(e => Object.assign({ tip: tip(e.id) }, e));
         if (rows.length) overlay.draw(rows);
         overlay.show(visible);
     }
@@ -106,6 +114,7 @@ function BetterBossBar(mod) {
     // ---- names ----
     function findName(b) {
         const k = b.zone + ':' + b.template;
+        if (NAMES[k]) { b.name = NAMES[k]; return; }
         b.name = names.get(k) || spawnNames.get(b.id) || null;
         if (names.has(k)) return;
         names.set(k, null);

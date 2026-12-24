@@ -1,15 +1,16 @@
 {
     "files": {
-        "README.md": "76ecde2111528f3fa4a26445f94789879bcdee731408c60e1854849982026322",
+        "README.md": "cad36ce48186acf08781cb9b28fee1d9acd91ea2be14e3953047d9922b9724c2",
         "data/abnormalities.json": "71c232a64370d85bf76115597f337761047f8656dccb5fbf19744d69914935d2",
         "data/guards.json": "942e8ae113508a0cc33ba87361addc4a2616db739c561c6e209c6422369f170b",
-        "index.js": "3425219ac188026d43cc50cbd515e58bfd3fcaef6cf2af94c02b8ff5f5a4d9ae",
+        "data/tooltips.json": "9e736af36edfde764723e857c9983d9f88392ea753e3dc55560e0e3c7ff90ee6",
+        "index.js": "e64485374fbbe827456d8002f60c89872d3366a7a0197e5540133e1531760145",
         "lib/ingame-bar.js": "8f7984173761d40400597d95ea8fb6765168dce9bae60e1d3abab193c2ea2e85",
         "lib/overlay.js": "2dc6686687ab66c5b017c8d5cb1c0b1d93b35506917c2e3fc2faa69bdfd2c9e7",
-        "lib/tracker.js": "ed9c3fa748863510a658910cd7d182546edd7505d974374f13ddb7a5a36117bb",
-        "module.json": "22709e3364b0a2c5140da62db959b19ee84e0adfa64603eb610db612efef9b62",
+        "lib/tracker.js": "5be9df2f4de079bff98032005eb058e08568b61e6f73d4a3466a390fefd72940",
+        "module.json": "f3100101d9be630de1f27dd8da553c01cec550a3224b080b342ec833a659fdb7",
         "settings-migrator.js": "3c15b65ef38231f20e0265edd56234cf5b19568784b9c2d0406c6f789ebc9752",
-        "ui/app.js": "03f6ce13e9ee13155ff7a5227ab577518af269fe55d68c3b5afb89cfdb8f3306",
+        "ui/app.js": "d2d2e96ff5cffc655ef32773637c4aea8ac764bc1f5f02ce948d516995d88d2b",
         "ui/icons/0.png": "ad4b37a0d64a1228cd192dcfd56abe55e5fc6a3c9a794a2cd3e8c0adf52c2e7e",
         "ui/icons/1.png": "cd0133f5d8deefcbc7eb3468cffde52dce33673143b52f8d53009a0f84788104",
         "ui/icons/10.png": "aa1adb1d35b1a631f775d2eeaf5bd16879e5cac7055a7f31f1c6ba4934323793",
@@ -599,8 +600,8 @@
         "ui/icons/97.png": "4f1583adae157b8e1648251563e782189fcb96b19a7028a29c9536bde24f6e4a",
         "ui/icons/98.png": "0d777dcbef406ec2c4af88e20756e49279c843dbab064f5fa218e4bd1bb90b05",
         "ui/icons/99.png": "407541b8fdcbd2eafab392e356f8632d389c634fee97f28db6fad21cb29ff639",
-        "ui/index.html": "84f3334edb7bfeb97f0583729caf8ae8676a8c58d478e80a6d339f07ab5e9dfd",
-        "ui/main.js": "1fbb84cd0c4ae60d01061ae49cd82a4fad20ef51a565677f14e4b170344ed9f1",
-        "ui/style.css": "c78f23df41da8782165e70f1c2bdc22c5d896007c73b9631944c4da29bea273a"
+        "ui/index.html": "0e54d04ed85c4eeb1faa76facbf7b57039935fe1629815528896cf4aa0efcd79",
+        "ui/main.js": "c3655f1545081b27de27502178413253ea0c9cc33bb70db66e70428f7ad753d5",
+        "ui/style.css": "b05bbadd1e01e6ea6baad09a64f80f1087bb0ed57faf189abaf66b452f9ceb98"
     }
 }

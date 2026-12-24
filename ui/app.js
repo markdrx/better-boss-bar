@@ -36,6 +36,7 @@ function effects(b, list, now) {
         let el = box.children[i];
         if (!el) { el = document.createElement('div'); el.innerHTML = '<img draggable="false"><b></b><i></i><span></span><img class="mark" draggable="false">'; box.appendChild(el); }
         const [img, letters, stacks, time, mark] = el.children, ms = e.ends ? Math.max(0, e.ends - now) : 0;
+        el.effect = e;
         el.className = 'effect' + (e.buff ? ' buff' : '') + (e.missing ? ' missing' + (e.mine ? ' mine' : '') : e.own && !e.buff ? ' own' : '') + (e.ends && ms < 3000 ? ' soon' : '');
         const src = e.icon === null ? '' : 'icons/' + e.icon + '.png';
         if (img.getAttribute('src') !== src) img.setAttribute('src', src);
@@ -74,14 +75,37 @@ function paint() {
         if (g && g.size) b.$gfill.style.transform = 'scaleX(' + (sized ? g.left / g.size : 0.02) + ')';
         if (g) text(b.$gtext, (sized ? 'SHIELD ' + (g.guessed ? '~' : '') + short(g.left) + ' / ' + short(g.size) : g.text) + (r.guard.ends ? '  ' + until(Math.max(0, r.guard.ends - now)) : ''));
         text(b.$pct, r.dead ? 'Defeated' : percent(r.hp, r.max));
-        b.$enrage.hidden = !r.enraged; text(b.$enrage, secs ? 'ENRAGED ' + secs + 's' : 'ENRAGED');
+        b.$enrage.hidden = !r.enraged; text(b.$enrage, b.$enrage.classList.toggle('good', !!r.enrageForGood) ? 'ENRAGED' : secs ? 'ENRAGED ' + secs + 's' : 'ENRAGED');
         b.$target.hidden = !(r.onMe || r.target); b.$target.className = 'target' + (r.onMe ? ' me' : ''); text(b.$target, r.onMe ? 'On you' : r.target ? 'On ' + r.target : '');
         text(b.$hp, short(r.hp) + ' / ' + short(r.max));
         effects(b, r.effects || [], now);
     }
+    tooltip();
     if (again) ask();
 }
 function ask() { if (!frame) frame = requestAnimationFrame(paint); }
+
+// ---- the tooltip of the debuff under the mouse. The window lets the mouse through to the game, so ui/main.js tells where it is.
+const tip = document.getElementById('tip'), [tipName, tipText, tipState] = tip.children;
+let mouse = null;
+document.documentElement.appendChild(tip);      // out of the body, whose zoom would be on top of its own
+function tooltip() {
+    const at = mouse && !document.body.classList.contains('edit') ? document.elementFromPoint(mouse[0], mouse[1]) : null;
+    const el = at && at.closest('.effect'), e = el && el.effect;
+    tip.hidden = !e;
+    if (!e) return;
+    const ms = e.ends ? Math.max(0, e.ends - Date.now()) : 0;
+    text(tipName, e.tip[0]); text(tipText, e.tip[1] || '');
+    text(tipState, e.missing ? 'Missing' : [e.stacks > 1 ? e.stacks + ' stacks' : '', e.ends ? until(ms) + ' left' : '', e.own && !e.buff ? 'yours' : ''].filter(Boolean).join(', '));
+    // under the icon, or over it where the screen ends; in pixels of the window, which #tip has its own zoom in
+    const z = tip.style.zoom || 1, r = el.getBoundingClientRect(), own = z * (el.closest('.effects') ? icons : 1);
+    const w = tip.offsetWidth * z, h = tip.offsetHeight * z, bottom = Math.min(innerHeight, screenBottom());
+    const x = Math.max(0, Math.min(innerWidth - w, r.left * own)), under = r.bottom * own + 6 * z;
+    tip.style.left = x / z + 'px';
+    tip.style.top = (under + h <= bottom ? under : Math.max(0, r.top * own - 6 * z - h)) / z + 'px';
+}
+const screenBottom = () => screen.availTop + screen.availHeight - window.screenY;
+let icons = 1;
 
 // ---- dragging, while the bar is unlocked (`bbb move`)
 const { ipcRenderer } = require('electron');
@@ -98,5 +122,6 @@ for (const n of ['pointerup', 'pointercancel']) page.addEventListener(n, e => { 
 
 ipcRenderer.on('better-boss-bar', (_, what, d) => {
     if (what === 'draw') { rows = d; ask(); }
-    else if (what === 'style') { document.body.style.zoom = d.scale; page.style.setProperty('--icons', d.iconScale); list.style.opacity = d.opacity; document.body.classList.toggle('edit', d.edit); }
+    else if (what === 'mouse') { mouse = d; tooltip(); }
+    else if (what === 'style') { document.body.style.zoom = tip.style.zoom = d.scale; icons = d.iconScale; page.style.setProperty('--icons', d.iconScale); list.style.opacity = d.opacity; document.body.classList.toggle('edit', d.edit); }
 });

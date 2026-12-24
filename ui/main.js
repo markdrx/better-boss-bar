@@ -5,7 +5,7 @@ const { app, BrowserWindow, ipcMain, screen } = require('electron');
 const net = require('net');
 const path = require('path');
 
-const WIDTH = 560, PANEL = 82, PAD = 8, LINE = 540, ICONS = 15;
+const WIDTH = 560, PANEL = 82, PAD = 8, LINE = 540, ICONS = 15, TIP = 170;       // TIP: room for a tooltip under the last debuffs
 /** Height of one boss: the box and its debuffs, in as many lines as 15 of them can take at this size (36 px each, two bigger ones among them). */
 const row = z => PANEL + 4 * z + Math.ceil((ICONS * 36 + 32) * z / (LINE - 36 * z)) * 52 * z;
 let win = null, layout = null, edit = false, loaded = false, last = null, shown = false;
@@ -15,7 +15,7 @@ app.on('window-all-closed', () => app.exit(0));
 
 /** Saved place if a screen still covers it, else the top centre of the main one. */
 function bounds() {
-    const s = layout, width = Math.round(WIDTH * s.scale), height = Math.round((row(s.iconScale || 1) * s.maxBosses + PAD) * s.scale);
+    const s = layout, width = Math.round(WIDTH * s.scale), height = Math.round((row(s.iconScale || 1) * s.maxBosses + PAD + TIP) * s.scale);
     if (Number.isFinite(s.x) && Number.isFinite(s.y)) {
         const cx = s.x + width / 2, cy = s.y + 20;
         if (screen.getAllDisplays().some(d => cx >= d.bounds.x && cx < d.bounds.x + d.bounds.width && cy >= d.bounds.y && cy < d.bounds.y + d.bounds.height)) return { x: s.x, y: s.y, width, height };
@@ -47,6 +47,20 @@ function open(moved) {
     win.webContents.once('did-finish-load', () => { loaded = true; style(); if (last) page('draw', last); show(shown); });
     win.loadFile(path.join(__dirname, 'index.html'));
 }
+// Clicks and mouse moves go to the game, so for the tooltips the window asks Windows where the mouse is. A mouse that has not moved for
+// a while shows none: in a fight the game hides it, and it may be left lying over a debuff.
+const REST = 10000;
+let mouse = null, at = '', movedAt = 0;
+function look() {
+    if (!shown || !loaded) return;
+    const p = screen.getCursorScreenPoint(), b = win.getBounds(), k = p.x + ',' + p.y;
+    if (k !== at) { at = k; movedAt = Date.now(); }
+    const x = p.x - b.x, y = p.y - b.y, over = !edit && x >= 0 && y >= 0 && x < b.width && y < b.height && Date.now() - movedAt < REST;
+    const now = over ? [x, y] : null;
+    if (String(now) !== String(mouse)) { mouse = now; page('mouse', now); }
+}
+setInterval(look, 60);
+
 function show(on) {
     shown = on;
     if (!win || !loaded) return;

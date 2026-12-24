@@ -1,4 +1,4 @@
-# Better Boss Bar 0.7.1
+# Better Boss Bar 0.7.2
 
 Replaces the game's boss bar with a faster and clearer one, for TERA Toolbox.
 
@@ -27,9 +27,10 @@ Versions before 0.7.1 do not update themselves: replace the old folder with the 
 - Name, HP in percent (two decimals) and in numbers. What was just lost stays visible for a moment.
 - Who the boss is after: "On you", or the name of a party member.
 - Up to three bosses at once.
+- The weaker Darkan you fight before the real one is called "Baby Darkan".
 
 **Enrage**
-- The box pulses red, with the seconds left.
+- The box pulses red, with the seconds left. **∞** means the boss stays enraged.
 
 **Signs over the bar, when damage is kept from the boss**
 - **INVULNERABLE** (white): no damage gets through.
@@ -40,6 +41,7 @@ Versions before 0.7.1 do not update themselves: replace the old folder with the 
 - Icons with stacks and seconds left. The time turns yellow in the last 3 seconds. The boss's own buffs follow with a blue border.
 - Triple Nemesis, Volley of Curses and Ensnaring Trap show their skill's icon. A small glyph symbol in the corner means it is the Endurance debuff.
 - Your own debuffs have a glowing green border.
+- Hold the mouse over an icon to see its name, what it does and how long it lasts. Clicks still go to the game.
 - Missing Endurance debuffs are grey in a magenta border. Those your class has to apply come first, are the biggest and pulse.
 
 Only debuffs of classes that are in the party or have hit the boss are shown as missing. Those in one row replace each other, so any of

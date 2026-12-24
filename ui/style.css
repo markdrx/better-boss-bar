@@ -15,6 +15,7 @@ body { width: 560px; padding: 4px; font: 600 14px/1 "Segoe UI", sans-serif; colo
 .target { color: #c9ced8; font-size: 13px; }
 .target.me { color: #14161a; background: #ffd34d; border-radius: 3px; padding: 2px 6px; }
 .enrage { color: #fff; background: #d00814; border-radius: 3px; padding: 1px 8px; font-size: 15px; font-weight: 700; line-height: 17px; box-shadow: 0 0 0 1px #ff8d92; }
+.enrage.good::after { content: "\221E"; margin-left: 6px; font-size: 26px; line-height: 0; vertical-align: -4px; }
 .bar { position: relative; height: 22px; margin: 3px 0 2px; background: #2a2d34; border-radius: 3px; overflow: hidden; }
 .fill, .trail { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform-origin: 0 0; }
 .trail { background: var(--trail); }
@@ -58,3 +59,9 @@ body { width: 560px; padding: 4px; font: 600 14px/1 "Segoe UI", sans-serif; colo
 .effect.missing.mine { width: 48px; height: 48px; border-width: 4px; box-shadow: 0 0 9px 1px #ff4df0; }
 .effect.missing img { width: 100%; height: 100%; filter: grayscale(1) brightness(.85); }
 .effect.missing.mine::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(255, 77, 240, .2); box-shadow: inset 0 0 0 3px #fff; animation: pulse .45s ease-in-out infinite alternate; }
+/* The tooltip of the debuff under the mouse. */
+#tip { position: absolute; pointer-events: none; z-index: 9; max-width: 340px; padding: 8px 11px 9px; background: rgba(14, 16, 20, .96); border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 2px 8px #000; font: 400 14px/19px "Segoe UI", sans-serif; color: #e6e9ef; }
+#tip b { display: block; font-size: 15px; font-weight: 700; color: #ffe08a; }
+#tip p { white-space: pre-line; }
+#tip p:empty, #tip i:empty { display: none; }
+#tip i { display: block; margin-top: 3px; font-size: 13px; font-style: normal; color: #a9b2c0; font-variant-numeric: tabular-nums; }
