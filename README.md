@@ -1,4 +1,4 @@
-# Better Boss Bar 0.6.0
+# Better Boss Bar 0.7.0
 
 Replaces the game's boss bar with a faster and clearer one, for TERA Toolbox.
 
@@ -25,7 +25,7 @@ You need TERA Toolbox for **patch 115**, on Windows.
 - Up to three bosses at once.
 
 **Enrage**
-- The whole box pulses red, with the seconds left.
+- The box pulses red, with the seconds left.
 
 **Signs over the bar, when damage is kept from the boss**
 - **INVULNERABLE** (white): no damage gets through.
@@ -34,6 +34,7 @@ You need TERA Toolbox for **patch 115**, on Windows.
 
 **Debuffs**
 - Icons with stacks and seconds left. The time turns yellow in the last 3 seconds. The boss's own buffs follow with a blue border.
+- Triple Nemesis, Volley of Curses and Ensnaring Trap show their skill's icon. A small glyph symbol in the corner means it is the Endurance debuff.
 - Your own debuffs have a glowing green border.
 - Missing Endurance debuffs are grey in a magenta border. Those your class has to apply come first, are the biggest and pulse.
 
@@ -60,8 +61,9 @@ Type these in the Toolbox chat channel (`/8`), or in any other chat with a `!` i
 | `bbb test` | a made-up fight of 20 seconds |
 | `bbb move` | lets you drag the bar; once more locks it |
 | `bbb scale 1.2` | size, 0.5 to 2 |
+| `bbb icons 1.5` | size of the debuff icons only, 0.5 to 2 |
 | `bbb opacity 0.8` | opacity, 0.3 to 1 |
-| `bbb reset` | size, opacity and place as at the start |
+| `bbb reset` | sizes, opacity and place as at the start |
 | `bbb remind` | turns the missing debuffs on or off |
 | `bbb ingame` | shows or hides the game's own boss bar, after a restart of the game |
 | `bbb focus` | keeps the bar visible while the game is not the active window |

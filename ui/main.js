@@ -5,7 +5,9 @@ const { app, BrowserWindow, ipcMain, screen } = require('electron');
 const net = require('net');
 const path = require('path');
 
-const WIDTH = 560, ROW = 134, PAD = 8;
+const WIDTH = 560, PANEL = 82, PAD = 8, LINE = 540, ICONS = 15;
+/** Height of one boss: the box and its debuffs, in as many lines as 15 of them can take at this size (36 px each, two bigger ones among them). */
+const row = z => PANEL + 4 * z + Math.ceil((ICONS * 36 + 32) * z / (LINE - 36 * z)) * 52 * z;
 let win = null, layout = null, edit = false, loaded = false, last = null, shown = false;
 
 app.setPath('userData', path.join(app.getPath('temp'), 'better-boss-bar-window'));
@@ -13,7 +15,7 @@ app.on('window-all-closed', () => app.exit(0));
 
 /** Saved place if a screen still covers it, else the top centre of the main one. */
 function bounds() {
-    const s = layout, width = Math.round(WIDTH * s.scale), height = Math.round((ROW * s.maxBosses + PAD) * s.scale);
+    const s = layout, width = Math.round(WIDTH * s.scale), height = Math.round((row(s.iconScale || 1) * s.maxBosses + PAD) * s.scale);
     if (Number.isFinite(s.x) && Number.isFinite(s.y)) {
         const cx = s.x + width / 2, cy = s.y + 20;
         if (screen.getAllDisplays().some(d => cx >= d.bounds.x && cx < d.bounds.x + d.bounds.width && cy >= d.bounds.y && cy < d.bounds.y + d.bounds.height)) return { x: s.x, y: s.y, width, height };
@@ -22,7 +24,7 @@ function bounds() {
     return { x: Math.round(a.x + (a.width - width) / 2), y: a.y + 110, width, height };
 }
 const page = (name, data) => { if (win && loaded) win.webContents.send('better-boss-bar', name, data); };
-const style = () => page('style', { scale: layout.scale, opacity: layout.opacity, edit });
+const style = () => page('style', { scale: layout.scale, iconScale: layout.iconScale || 1, opacity: layout.opacity, edit });
 
 function open(moved) {
     win = new BrowserWindow(Object.assign(bounds(), {

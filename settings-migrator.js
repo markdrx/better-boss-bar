@@ -4,6 +4,7 @@ const DEFAULTS = {
     enabled: true,
     x: null, y: null,        // place of the window; null = top centre of the main screen
     scale: 1,                // 0.5 to 2
+    iconScale: 1,            // 0.5 to 2: the debuffs only, on top of scale
     opacity: 1,              // 0.3 to 1
     maxBosses: 3,            // bars shown at the same time
     hideUnfocused: true,     // hidden while the game is not the active window

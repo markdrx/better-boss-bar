@@ -15,9 +15,9 @@ function box(id) {
     if (b) return b;
     const el = document.createElement('div');
     el.className = 'boss';
-    el.innerHTML = '<div class="top"><div class="name"></div><div class="target"></div><div class="enrage"></div></div>' +
+    el.innerHTML = '<div class="panel"><div class="top"><div class="name"></div><div class="target"></div><div class="enrage"></div></div>' +
         '<div class="bar"><div class="trail"></div><div class="fill"></div><div class="guard"><div class="gfill"></div><span class="gtext"></span></div><div class="pct"></div></div>' +
-        '<div class="low"><div class="hp"></div></div><div class="effects"></div>';
+        '<div class="low"><div class="hp"></div></div></div><div class="effects"></div>';
     list.appendChild(el);
     b = { el, trail: 0, hold: 0, at: 0, last: null };
     for (const k of ['name', 'target', 'enrage', 'trail', 'fill', 'guard', 'gfill', 'gtext', 'pct', 'hp', 'effects']) b['$' + k] = el.querySelector('.' + k);
@@ -34,11 +34,14 @@ function effects(b, list, now) {
     while (box.children.length > list.length) box.lastChild.remove();
     list.forEach((e, i) => {
         let el = box.children[i];
-        if (!el) { el = document.createElement('div'); el.innerHTML = '<img draggable="false"><b></b><i></i><span></span>'; box.appendChild(el); }
-        const [img, letters, stacks, time] = el.children, ms = e.ends ? Math.max(0, e.ends - now) : 0;
+        if (!el) { el = document.createElement('div'); el.innerHTML = '<img draggable="false"><b></b><i></i><span></span><img class="mark" draggable="false">'; box.appendChild(el); }
+        const [img, letters, stacks, time, mark] = el.children, ms = e.ends ? Math.max(0, e.ends - now) : 0;
         el.className = 'effect' + (e.buff ? ' buff' : '') + (e.missing ? ' missing' + (e.mine ? ' mine' : '') : e.own && !e.buff ? ' own' : '') + (e.ends && ms < 3000 ? ' soon' : '');
         const src = e.icon === null ? '' : 'icons/' + e.icon + '.png';
         if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+        const small = typeof e.mark === 'number' ? 'icons/' + e.mark + '.png' : '';
+        if (mark.getAttribute('src') !== small) mark.setAttribute('src', small);
+        mark.hidden = !small;
         img.hidden = !src; text(letters, src ? '' : e.name.slice(0, 3));
         text(stacks, e.stacks > 1 ? String(e.stacks) : '');
         text(time, e.ends ? remaining(ms) : '');
@@ -95,5 +98,5 @@ for (const n of ['pointerup', 'pointercancel']) page.addEventListener(n, e => { 
 
 ipcRenderer.on('better-boss-bar', (_, what, d) => {
     if (what === 'draw') { rows = d; ask(); }
-    else if (what === 'style') { document.body.style.zoom = d.scale; list.style.opacity = d.opacity; document.body.classList.toggle('edit', d.edit); }
+    else if (what === 'style') { document.body.style.zoom = d.scale; page.style.setProperty('--icons', d.iconScale); list.style.opacity = d.opacity; document.body.classList.toggle('edit', d.edit); }
 });

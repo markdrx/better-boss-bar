@@ -16,7 +16,7 @@ const hidden = new Set(ABNORMALS.hidden);
 function info(id) {
     if (hidden.has(id)) return null;
     const a = ABNORMALS.shown[id];
-    return a ? { icon: a[0], buff: !!a[1], name: a[2] || '' } : { icon: null, buff: false, name: '?' };
+    return a ? { icon: a[0], buff: !!a[1], name: a[2] || '', mark: a[3] === undefined ? null : a[3] } : { icon: null, buff: false, name: '?' };
 }
 
 const REFRESH = 250;        // the hiding of finished fights; HP does not wait for this
@@ -180,7 +180,7 @@ function BetterBossBar(mod) {
     }
 
     mod.command.add('bbb', {
-        $none: () => say('Better Boss Bar ' + (settings.enabled ? 'on' : 'off') + ', scale ' + settings.scale + ', opacity ' + settings.opacity + ', the game\'s own bar ' + ingameText() + (failed ? '. NO WINDOW: ' + failed : '') + '. Commands: bbb on, off, move, reset, scale <n>, opacity <n>, ingame, focus, remind, test.'),
+        $none: () => say('Better Boss Bar ' + (settings.enabled ? 'on' : 'off') + ', scale ' + settings.scale + ', debuff icons ' + settings.iconScale + ', opacity ' + settings.opacity + ', the game\'s own bar ' + ingameText() + (failed ? '. NO WINDOW: ' + failed : '') + '. Commands: bbb on, off, move, reset, scale <n>, icons <n>, opacity <n>, ingame, focus, remind, test.'),
         on: () => { settings.enabled = true; failed = false; save(); say('Better Boss Bar on.'); },
         off: () => { settings.enabled = false; edit = false; demo = null; if (overlay) overlay.setEdit(false); save(); say('Better Boss Bar off. The game\'s own boss bar is ' + ingameText() + '.'); },
         move: () => {
@@ -190,8 +190,9 @@ function BetterBossBar(mod) {
             render();
             say(edit ? 'Drag the boss bar with the mouse, then type bbb move again to lock it.' : 'Boss bar locked. Clicks go through it.');
         },
-        reset: () => { settings.x = settings.y = null; settings.scale = 1; settings.opacity = 1; save(); say('Boss bar back at the top centre.'); },
+        reset: () => { settings.x = settings.y = null; settings.scale = 1; settings.iconScale = 1; settings.opacity = 1; save(); say('Boss bar back at the top centre.'); },
         scale: v => number('scale', v, 0.5, 2, 'scale'),
+        icons: v => number('iconScale', v, 0.5, 2, 'debuff icon size'),
         opacity: v => number('opacity', v, 0.3, 1, 'opacity'),
         ingame: () => { settings.hideIngame = !settings.hideIngame; save(); say('The game\'s own boss bar is ' + ingameText() + '.'); },
         focus: () => { settings.hideUnfocused = !settings.hideUnfocused; focused = true; unanswered = 0; save(); say(settings.hideUnfocused ? 'Boss bar hidden while the game is not the active window.' : 'Boss bar always visible in a fight.'); },
