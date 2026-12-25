@@ -148,14 +148,17 @@ function BetterBossBar(mod) {
     mod.hook('S_LEAVE_PARTY', 1, read, () => { tracker.leftParty(); render(); });
     mod.hook('S_LEAVE_PARTY_MEMBER', 2, read, e => { tracker.leftParty(e); render(); });
     mod.hook('S_BAN_PARTY_MEMBER', 1, read, e => { tracker.leftParty(e); render(); });
-    mod.hook('S_LOGIN', 15, read, e => { tracker.me = String(e.gameId); tracker.job = e.templateId % 100; tracker.leftParty(); wipe(); });
+    mod.hook('S_LOGIN', 15, read, e => { tracker.me = String(e.gameId); tracker.job = e.templateId % 100; tracker.leftParty(); startTimer(); wipe(); });
     mod.hook('S_LOAD_TOPO', 3, read, () => { wipe(); });
-    mod.hook('S_RETURN_TO_LOBBY', 1, read, () => { wipe(); });
+    mod.hook('S_RETURN_TO_LOBBY', 1, read, () => { demo = null; wipe(); });
 
     // the window is started here and not at the first hit: that takes about half a second
     function wipe() { tracker.clear(); spawnNames.clear(); if (settings.enabled) open(); render(); }
 
-    timer = mod.setInterval(tick, REFRESH);
+    // The Toolbox clears every mod's timers when a character leaves the game, so each login needs a new one. Without it finished
+    // fights stay on the screen, and `bbb test` shows its first moment for ever.
+    function startTimer() { if (timer) mod.clearInterval(timer); timer = mod.setInterval(tick, REFRESH); }
+    startTimer();
 
     // ---- commands ----
     /** Is the invisible bar in the running game? */

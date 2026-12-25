@@ -1,14 +1,14 @@
 {
     "files": {
-        "README.md": "cad36ce48186acf08781cb9b28fee1d9acd91ea2be14e3953047d9922b9724c2",
+        "README.md": "0d628f99d822446a0369ad0ba3f168c3486d7af9f031c835b0e4adf5425a3e18",
         "data/abnormalities.json": "71c232a64370d85bf76115597f337761047f8656dccb5fbf19744d69914935d2",
         "data/guards.json": "942e8ae113508a0cc33ba87361addc4a2616db739c561c6e209c6422369f170b",
         "data/tooltips.json": "9e736af36edfde764723e857c9983d9f88392ea753e3dc55560e0e3c7ff90ee6",
-        "index.js": "e64485374fbbe827456d8002f60c89872d3366a7a0197e5540133e1531760145",
+        "index.js": "48b5682334e280193be729a6e5b57948387a9bc8df517793df61a3c1a8efca47",
         "lib/ingame-bar.js": "8f7984173761d40400597d95ea8fb6765168dce9bae60e1d3abab193c2ea2e85",
         "lib/overlay.js": "2dc6686687ab66c5b017c8d5cb1c0b1d93b35506917c2e3fc2faa69bdfd2c9e7",
         "lib/tracker.js": "5be9df2f4de079bff98032005eb058e08568b61e6f73d4a3466a390fefd72940",
-        "module.json": "f3100101d9be630de1f27dd8da553c01cec550a3224b080b342ec833a659fdb7",
+        "module.json": "d6d318b9534a95e7ac6e7883ef157ec738beb0f6dec07e9807adb206f28e5e2b",
         "settings-migrator.js": "3c15b65ef38231f20e0265edd56234cf5b19568784b9c2d0406c6f789ebc9752",
         "ui/app.js": "d2d2e96ff5cffc655ef32773637c4aea8ac764bc1f5f02ce948d516995d88d2b",
         "ui/icons/0.png": "ad4b37a0d64a1228cd192dcfd56abe55e5fc6a3c9a794a2cd3e8c0adf52c2e7e",

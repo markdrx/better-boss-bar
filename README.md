@@ -1,4 +1,4 @@
-# Better Boss Bar 0.7.2
+# Better Boss Bar 0.7.3
 
 Replaces the game's boss bar with a faster and clearer one, for TERA Toolbox.
 
