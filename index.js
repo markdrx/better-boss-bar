@@ -174,7 +174,7 @@ function BetterBossBar(mod) {
         settings[key] = clamp(n, a, b);
         save(); say('Boss bar ' + label + ': ' + settings[key]);
     }
-    /** A made-up fight of 20 s. */
+    /** A made-up fight of 20 s. A second and a third boss come and go behind the first; for 2 s the second one is in front. */
     function startDemo() {
         const t0 = now(), max = 604000000;
         demo = t => {
@@ -183,10 +183,14 @@ function BetterBossBar(mod) {
             const hp = max * Math.max(0, 1 - Math.floor(s * 8) / 8 / 18);
             const rage = s > 6 && s < 14;
             const g = [[2, 5, 'inv', 'INVULNERABLE'], [7, 10, 'shield', 'SHIELDED'], [12, 16, 'less', '80% LESS DAMAGE']].find(x => s >= x[0] && s < x[1]);
-            return [{ id: 'demo', name: 'Test Boss', hp, max, enraged: rage, enrageEnds: t0 + 14000, target: rage ? 'Someone' : null, onMe: s > 14 && hp > 0, dead: hp <= 0,
+            const add = (id, name, from, to) => s >= from && s < to ? [{ id, name, hp: max * (1 - s / 25), max, enraged: false, enrageEnds: 0, target: null, onMe: false, dead: false, guard: null, effects: [] }] : [];
+            const rows = [{ id: 'demo', name: 'Test Boss', hp, max, enraged: rage, enrageEnds: t0 + 14000, target: rage ? 'Someone' : null, onMe: s > 14 && hp > 0, dead: hp <= 0,
                 guard: g ? Object.assign({ kind: g[2], text: g[3], ends: g[2] === 'shield' ? 0 : t0 + g[1] * 1000 }, g[2] === 'shield' ? { size: 51e6, left: 51e6 * (1 - (s - 7) / 3), guessed: s > 8 } : null) : null,
                 effects: hp <= 0 ? [] : [[900101300, Math.min(13, 1 + Math.floor(s)), s % 10 < 6 ? t0 + 10000 * Math.floor(s / 10) + 6000 : 0, 'own', s % 10 >= 6], [100507, 1, t0 + 27000, 'own'], [28090, 1, s < 9 ? t0 + 9000 : 0, '', s >= 9], [98000090, 1, 0]]
-                    .map(x => Object.assign({ id: x[0], stacks: x[4] ? 0 : x[1], ends: x[2], own: !!x[3], missing: !!x[4], mine: !!x[3] }, info(x[0]))) }];
+                    .map(x => Object.assign({ id: x[0], stacks: x[4] ? 0 : x[1], ends: x[2], own: !!x[3], missing: !!x[4], mine: !!x[3] }, info(x[0]))) }, ...add('demo2', 'Second Test Boss', 4, 17), ...add('demo3', 'Third Test Boss', 7, 14)].slice(0, settings.maxBosses);
+            if (s >= 10 && s < 12 && rows[1]) rows.unshift(rows.splice(1, 1)[0]);
+            rows.forEach((r, i) => { r.behind = i > 0; if (i) r.effects = []; });
+            return rows;
         };
         render();
     }
@@ -214,11 +218,11 @@ function BetterBossBar(mod) {
     });
 
     // ---- reload and close ----
-    this.saveState = () => ({ tracker: { bosses: [...tracker.bosses], abnormals: [...tracker.abnormals].map(x => [x[0], [...x[1]]]), names: [...tracker.names], me: tracker.me }, job: tracker.job, party: [...tracker.party], seen: [...tracker.seen], spawn: [...spawnNames] });
+    this.saveState = () => ({ tracker: { bosses: [...tracker.bosses], abnormals: [...tracker.abnormals].map(x => [x[0], [...x[1]]]), names: [...tracker.names], me: tracker.me, main: tracker.main }, job: tracker.job, party: [...tracker.party], seen: [...tracker.seen], spawn: [...spawnNames] });
     this.loadState = s => {
         if (settings.enabled) open();
         if (!s || !s.tracker) return;
-        tracker.bosses = new Map(s.tracker.bosses); tracker.names = new Map(s.tracker.names); tracker.me = s.tracker.me;
+        tracker.bosses = new Map(s.tracker.bosses); tracker.names = new Map(s.tracker.names); tracker.me = s.tracker.me; tracker.main = s.tracker.main || null;
         tracker.abnormals = new Map(s.tracker.abnormals.map(x => [x[0], new Map(x[1])]));
         tracker.job = s.job || 0; tracker.party = new Map(s.party || []); tracker.seen = new Set(s.seen || []);
         if (!tracker.job && mod.game && mod.game.me && mod.game.me.templateId) tracker.job = mod.game.me.templateId % 100;

@@ -2,8 +2,15 @@
 * { box-sizing: border-box; margin: 0; }
 html { height: 100%; }
 html, body { background: transparent; overflow: hidden; user-select: none; cursor: default; }
-body { width: 560px; padding: 4px; font: 600 14px/1 "Segoe UI", sans-serif; color: #fff; }
-.boss { margin-bottom: 4px; }
+body { padding: 4px; font: 600 14px/1 "Segoe UI", sans-serif; color: #fff; }
+#list { position: relative; width: 552px; }
+.boss { position: relative; }
+/* The other bosses are tucked behind the one in front, each further up and to the right by --up and --right, so that its name looks out.
+   What lies under the next box is cut away, or it would shine through. */
+.behind { position: absolute; top: calc(var(--up) * var(--n) * -1); left: calc(var(--right) * var(--n)); width: 100%; opacity: calc(.8 - .15 * var(--n));
+    clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - var(--right)) 100%, calc(100% - var(--right)) var(--up), 0 var(--up)); }
+.behind .bar, .behind .low, .behind .target, .behind .enrage { visibility: hidden; }
+.behind .target, .behind .enrage { display: none; }
 /* The dark box holds name, HP and enrage. The debuffs are below it with nothing behind them, so the colours of their borders stand out. */
 .panel { position: relative; min-height: 74px; padding: 7px 10px; background: rgba(14, 16, 20, .78); border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
 /* Enraged: the box fades between dark and red. Only the opacity of one layer behind the text is animated. */

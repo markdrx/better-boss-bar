@@ -1,16 +1,16 @@
 {
     "files": {
-        "README.md": "0d628f99d822446a0369ad0ba3f168c3486d7af9f031c835b0e4adf5425a3e18",
+        "README.md": "62580198c3a6180bfe7c50e9eb53dddc42b93e4eee3ad24c0ef0aeb33d3df0cc",
         "data/abnormalities.json": "71c232a64370d85bf76115597f337761047f8656dccb5fbf19744d69914935d2",
         "data/guards.json": "942e8ae113508a0cc33ba87361addc4a2616db739c561c6e209c6422369f170b",
         "data/tooltips.json": "9e736af36edfde764723e857c9983d9f88392ea753e3dc55560e0e3c7ff90ee6",
-        "index.js": "48b5682334e280193be729a6e5b57948387a9bc8df517793df61a3c1a8efca47",
+        "index.js": "9d8028481c3bdef4f094ae1f2eedcb39eacdc1cf7ce599e862b7a024683370bf",
         "lib/ingame-bar.js": "8f7984173761d40400597d95ea8fb6765168dce9bae60e1d3abab193c2ea2e85",
         "lib/overlay.js": "2dc6686687ab66c5b017c8d5cb1c0b1d93b35506917c2e3fc2faa69bdfd2c9e7",
-        "lib/tracker.js": "5be9df2f4de079bff98032005eb058e08568b61e6f73d4a3466a390fefd72940",
-        "module.json": "d6d318b9534a95e7ac6e7883ef157ec738beb0f6dec07e9807adb206f28e5e2b",
+        "lib/tracker.js": "39703bc1f56931e8978e347567ae2f56a6df4ea8c1885d76d8b8e3687504ec29",
+        "module.json": "dab013486bbb4d06d30ea309b6aa506864125f4cda77bde90b3a0b08c8eef829",
         "settings-migrator.js": "3c15b65ef38231f20e0265edd56234cf5b19568784b9c2d0406c6f789ebc9752",
-        "ui/app.js": "d2d2e96ff5cffc655ef32773637c4aea8ac764bc1f5f02ce948d516995d88d2b",
+        "ui/app.js": "3775f4a10b4718c293f4547743a129196aea2d35961b48fab975da13084b0919",
         "ui/icons/0.png": "ad4b37a0d64a1228cd192dcfd56abe55e5fc6a3c9a794a2cd3e8c0adf52c2e7e",
         "ui/icons/1.png": "cd0133f5d8deefcbc7eb3468cffde52dce33673143b52f8d53009a0f84788104",
         "ui/icons/10.png": "aa1adb1d35b1a631f775d2eeaf5bd16879e5cac7055a7f31f1c6ba4934323793",
@@ -601,7 +601,7 @@
         "ui/icons/98.png": "0d777dcbef406ec2c4af88e20756e49279c843dbab064f5fa218e4bd1bb90b05",
         "ui/icons/99.png": "407541b8fdcbd2eafab392e356f8632d389c634fee97f28db6fad21cb29ff639",
         "ui/index.html": "0e54d04ed85c4eeb1faa76facbf7b57039935fe1629815528896cf4aa0efcd79",
-        "ui/main.js": "c3655f1545081b27de27502178413253ea0c9cc33bb70db66e70428f7ad753d5",
-        "ui/style.css": "b05bbadd1e01e6ea6baad09a64f80f1087bb0ed57faf189abaf66b452f9ceb98"
+        "ui/main.js": "8a8607688aa966b356af8b1a2a05ab2e9c0b701dfaecc91791993a23ded3c187",
+        "ui/style.css": "f6248f7887dc5d1c93a7364b88f7f4996b1e7e97ae361cfd813d5eacdadef63a"
     }
 }

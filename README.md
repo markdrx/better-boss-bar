@@ -1,4 +1,4 @@
-# Better Boss Bar 0.7.3
+# Better Boss Bar 0.8.0
 
 Replaces the game's boss bar with a faster and clearer one, for TERA Toolbox.
 
@@ -26,7 +26,8 @@ Versions before 0.7.1 do not update themselves: replace the old folder with the 
 **HP and target**
 - Name, HP in percent (two decimals) and in numbers. What was just lost stays visible for a moment.
 - Who the boss is after: "On you", or the name of a party member.
-- Up to three bosses at once.
+- Up to three bosses at once. The one you hit last is in front. The others are tucked behind it, fainter and without debuffs, with their
+  names looking out above it.
 - The weaker Darkan you fight before the real one is called "Baby Darkan".
 
 **Enrage**

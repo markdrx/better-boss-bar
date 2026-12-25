@@ -56,7 +56,8 @@ function paint() {
     const now = Date.now();
     let again = false;
     for (const [id, b] of boxes) if (!rows.some(r => r.id === id)) { b.el.remove(); boxes.delete(id); }
-    for (const r of rows) {
+    place();
+    rows.forEach((r, i) => {
         const b = box(r.id), f = Math.min(1, Math.max(0, r.hp / r.max));
         if (b.last === null || f > b.last) b.trail = f;                       // first seen, or healed
         else if (f < b.last) { if (b.trail <= b.last) b.hold = now + HOLD; }
@@ -67,7 +68,8 @@ function paint() {
         b.$fill.style.transform = 'scaleX(' + f + ')';
         b.$trail.style.transform = 'scaleX(' + b.trail + ')';
         const secs = r.enrageEnds ? Math.max(0, Math.ceil((r.enrageEnds - now) / 1000)) : 0;
-        b.el.className = 'boss' + (r.enraged ? ' rage' : '') + (r.dead ? ' dead' : '') + (r.guard ? ' guarded ' + r.guard.kind : '');
+        b.el.className = 'boss' + (r.enraged ? ' rage' : '') + (r.dead ? ' dead' : '') + (r.guard ? ' guarded ' + r.guard.kind : '') + (i ? ' behind' : '');
+        b.el.style.setProperty('--n', i); b.el.style.zIndex = rows.length - i;
         text(b.$name, r.name);
         b.$guard.hidden = !r.guard;
         const g = r.guard, sized = !!g && g.left !== undefined;
@@ -78,11 +80,16 @@ function paint() {
         b.$enrage.hidden = !r.enraged; text(b.$enrage, b.$enrage.classList.toggle('good', !!r.enrageForGood) ? 'ENRAGED' : secs ? 'ENRAGED ' + secs + 's' : 'ENRAGED');
         b.$target.hidden = !(r.onMe || r.target); b.$target.className = 'target' + (r.onMe ? ' me' : ''); text(b.$target, r.onMe ? 'On you' : r.target ? 'On ' + r.target : '');
         text(b.$hp, short(r.hp) + ' / ' + short(r.max));
-        effects(b, r.effects || [], now);
-    }
+        if (i) b.$effects.hidden = true; else effects(b, r.effects || [], now);
+    });
     tooltip();
     if (again) ask();
 }
+/** The bar in front stays where it was put. Only where the screen ends above it, it makes room for the names of those behind it. */
+function place() {
+    list.style.marginTop = room.behind * room.up + Math.max(0, (rows.length - 1) * room.up - room.free) + 'px';
+}
+let room = { up: 0, behind: 0, free: 0 };      // from ui/main.js
 function ask() { if (!frame) frame = requestAnimationFrame(paint); }
 
 // ---- the tooltip of the debuff under the mouse. The window lets the mouse through to the game, so ui/main.js tells where it is.
@@ -123,5 +130,5 @@ for (const n of ['pointerup', 'pointercancel']) page.addEventListener(n, e => { 
 ipcRenderer.on('better-boss-bar', (_, what, d) => {
     if (what === 'draw') { rows = d; ask(); }
     else if (what === 'mouse') { mouse = d; tooltip(); }
-    else if (what === 'style') { document.body.style.zoom = tip.style.zoom = d.scale; icons = d.iconScale; page.style.setProperty('--icons', d.iconScale); list.style.opacity = d.opacity; document.body.classList.toggle('edit', d.edit); }
+    else if (what === 'style') { document.body.style.zoom = tip.style.zoom = d.scale; icons = d.iconScale; room = d; page.style.setProperty('--up', d.up + 'px'); page.style.setProperty('--right', d.right + 'px'); ask(); page.style.setProperty('--icons', d.iconScale); list.style.opacity = d.opacity; document.body.classList.toggle('edit', d.edit); }
 });

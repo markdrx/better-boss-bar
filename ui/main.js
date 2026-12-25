@@ -5,9 +5,12 @@ const { app, BrowserWindow, ipcMain, screen } = require('electron');
 const net = require('net');
 const path = require('path');
 
+const UP = 26, RIGHT = 14;       // each boss behind the one in front looks out this far above it and to the right
 const WIDTH = 560, PANEL = 82, PAD = 8, LINE = 540, ICONS = 15, TIP = 170;       // TIP: room for a tooltip under the last debuffs
 /** Height of one boss: the box and its debuffs, in as many lines as 15 of them can take at this size (36 px each, two bigger ones among them). */
 const row = z => PANEL + 4 * z + Math.ceil((ICONS * 36 + 32) * z / (LINE - 36 * z)) * 52 * z;
+/** Room over the bar in front for the ones behind it. The saved place is that of the bar in front, not of the window. */
+const behind = () => Math.max(0, layout.maxBosses - 1), above = () => Math.round(UP * behind() * layout.scale);
 let win = null, layout = null, edit = false, loaded = false, last = null, shown = false;
 
 app.setPath('userData', path.join(app.getPath('temp'), 'better-boss-bar-window'));
@@ -15,16 +18,18 @@ app.on('window-all-closed', () => app.exit(0));
 
 /** Saved place if a screen still covers it, else the top centre of the main one. */
 function bounds() {
-    const s = layout, width = Math.round(WIDTH * s.scale), height = Math.round((row(s.iconScale || 1) * s.maxBosses + PAD + TIP) * s.scale);
+    const s = layout, width = Math.round(WIDTH * s.scale), full = Math.round((WIDTH + RIGHT * behind()) * s.scale), height = above() + Math.round((row(s.iconScale || 1) + PAD + TIP) * s.scale);
     if (Number.isFinite(s.x) && Number.isFinite(s.y)) {
         const cx = s.x + width / 2, cy = s.y + 20;
-        if (screen.getAllDisplays().some(d => cx >= d.bounds.x && cx < d.bounds.x + d.bounds.width && cy >= d.bounds.y && cy < d.bounds.y + d.bounds.height)) return { x: s.x, y: s.y, width, height };
+        if (screen.getAllDisplays().some(d => cx >= d.bounds.x && cx < d.bounds.x + d.bounds.width && cy >= d.bounds.y && cy < d.bounds.y + d.bounds.height)) return { x: s.x, y: s.y - above(), width: full, height };
     }
     const a = screen.getPrimaryDisplay().bounds;
-    return { x: Math.round(a.x + (a.width - width) / 2), y: a.y + 110, width, height };
+    return { x: Math.round(a.x + (a.width - width) / 2), y: a.y + 110 - above(), width: full, height };
 }
 const page = (name, data) => { if (win && loaded) win.webContents.send('better-boss-bar', name, data); };
-const style = () => page('style', { scale: layout.scale, iconScale: layout.iconScale || 1, opacity: layout.opacity, edit });
+/** How much of the room over the bar in front is on the screen, in pixels of the page. */
+function free() { const b = win.getBounds(); return Math.max(0, b.y + above() - screen.getDisplayMatching(b).bounds.y) / layout.scale; }
+const style = () => page('style', { scale: layout.scale, iconScale: layout.iconScale || 1, opacity: layout.opacity, edit, up: UP, right: RIGHT, behind: behind(), free: free() });
 
 function open(moved) {
     win = new BrowserWindow(Object.assign(bounds(), {
@@ -42,7 +47,7 @@ function open(moved) {
         if (!from || !edit) return;
         const b = Object.assign({}, from.b, { x: Math.round(from.b.x + x - from.x), y: Math.round(from.b.y + y - from.y) });
         win.setBounds(b);
-        if (what === 'end') { from = null; layout.x = b.x; layout.y = b.y; moved([b.x, b.y]); }
+        if (what === 'end') { from = null; layout.x = b.x; layout.y = b.y + above(); style(); moved([layout.x, layout.y]); }
     });
     win.webContents.once('did-finish-load', () => { loaded = true; style(); if (last) page('draw', last); show(shown); });
     win.loadFile(path.join(__dirname, 'index.html'));
